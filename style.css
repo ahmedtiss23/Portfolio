@@ -1,0 +1,396 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* =========================================
+   1. VARIABLES CSS & RÉINITIALISATION
+   ========================================= */
+:root {
+  --couleur-principale: #1e3a8a;    /* Bleu profond */
+  --couleur-secondaire: #2563eb;    /* Bleu vif pour survol */
+  --couleur-fond: #f8fafc;          /* Gris très clair */
+  --couleur-carte: #ffffff;         /* Blanc */
+  --couleur-texte: #1e293b;         /* Gris foncé lisible */
+  --couleur-bordure: #cbd5e1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden; /* Évite tout défilement horizontal sur mobile */
+}
+
+/* =========================================
+   2. HEADER & NAVIGATION (FLEXBOX)
+   ========================================= */
+header {
+  background-color: var(--couleur-principale);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  font-size: 1.5rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+  background-color: var(--couleur-secondaire);
+}
+
+/* =========================================
+   3. CONTENU PRINCIPAL (MAIN)
+   ========================================= */
+main {
+  flex: 1;
+  max-width: 1000px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* --- Page Accueil (index.html) --- */
+aside {
+  background-color: var(--couleur-carte);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+aside h1 {
+  color: var(--couleur-principale);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+aside img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+aside h3 {
+  color: var(--couleur-secondaire);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+aside p {
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+/* Bouton "Me contacter" sur l'accueil */
+aside a {
+  display: inline-block;
+  background-color: var(--couleur-principale);
+  color: white;
+  text-decoration: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+aside a:hover {
+  background-color: var(--couleur-secondaire);
+  transform: translateY(-2px);
+}
+
+/* --- Page Compétences (competences.html) - CSS GRID --- */
+article h2 {
+  text-align: center;
+  color: var(--couleur-principale);
+  margin-bottom: 2rem;
+}
+
+/* Grille pour les 3 blocs (Compétences tech, transversales, Parcours) */
+article > ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Style des cartes */
+article > ul > li {
+  background-color: var(--couleur-carte);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid var(--couleur-principale);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+article > ul > li:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+article h4 {
+  color: var(--couleur-principale);
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+}
+
+article ul ul {
+  padding-left: 1.2rem;
+}
+
+article ul ul li {
+  margin-bottom: 0.5rem;
+}
+
+/* --- Page Contact (contact.html) --- */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--couleur-carte);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+fieldset {
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+legend {
+  font-weight: bold;
+  color: var(--couleur-principale);
+  padding: 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--couleur-secondaire);
+}
+
+#bt1 {
+  margin-top: 1.2rem;
+  margin-bottom: 1rem;
+  background-color: var(--couleur-principale);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.8rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#bt1:hover {
+  background-color: var(--couleur-secondaire);
+  transform: translateY(-2px);
+}
+
+/* --- Page Réalisations - Grille de 4 cartes --- */
+.realisations-section h2 {
+  text-align: center;
+  color: var(--couleur-principale);
+  margin-bottom: 2rem;
+}
+
+.realisations-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.realisation-card {
+  min-width: 0;
+  background-color: var(--couleur-carte);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid var(--couleur-principale);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.realisation-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.realisation-card img {
+  width: 100%;
+  height: 150px;
+  display: block;
+  object-fit: cover;
+  background-color: #e2e8f0;
+}
+
+.card-content {
+  padding: 1rem;
+}
+
+.card-header {
+  margin-bottom: 0.75rem;
+}
+
+.card-header h3 {
+  color: var(--couleur-principale);
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.card-header .date {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.tools-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.tools-list li {
+  background-color: #dbeafe;
+  color: var(--couleur-principale);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.project-link {
+  display: inline-block;
+  color: var(--couleur-secondaire);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   4. FOOTER (FLEXBOX)
+   ========================================= */
+footer {
+  background-color: var(--couleur-principale);
+  color: white;
+  text-align: center;
+  padding: 1.2rem;
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+footer img {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+footer a:hover img {
+  transform: scale(1.15);
+}
+
+/* =========================================
+   5. RESPONSIVE (MEDIA QUERIES)
+   ========================================= */
+
+/* Tablette (<= 900px) */
+@media (max-width: 900px) {
+  article > ul {
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur tablette */
+  }
+
+  .realisations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile (<= 600px) */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  aside h1 {
+    flex-direction: column;
+  }
+
+  article > ul {
+    grid-template-columns: 1fr; /* 1 colonne sur mobile */
+  }
+
+  .realisations-grid {
+    grid-template-columns: 1fr; /* 1 colonne sur mobile */
+  }
+}
